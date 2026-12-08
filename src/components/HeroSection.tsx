@@ -1,12 +1,35 @@
+import { useState, useEffect, useCallback } from 'react';
 import { ArrowUpLeft } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { SITE_INFO } from '../data/profileData';
+
+const HERO_GALLERY = [
+  { src: '/images/gallery/01-umayyad-dome.jpg', alt: 'الجامع الأموي في دمشق' },
+  { src: '/images/gallery/02-umayyad-skyline.jpg', alt: 'أفق دمشق والجامع الأموي' },
+  { src: '/images/gallery/03-damascene-hall.jpg', alt: 'قاعة دمشقية تراثية' },
+  { src: '/images/gallery/04-ablaq-minaret.jpg', alt: 'مئذنة دمشقية بحجر الأبلق' },
+  { src: '/images/gallery/05-damascus-citadel.jpg', alt: 'أسوار قلعة دمشق' },
+  { src: '/images/gallery/06-stone-vault.jpg', alt: 'أقبية حجرية تاريخية في سوريا' },
+];
 
 interface HeroSectionProps {
   onSelectRegister: (type: 'interested' | 'initiative_owner') => void;
 }
 
 export function HeroSection({ onSelectRegister }: HeroSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const advance = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % HERO_GALLERY.length);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(advance, 3500);
+    return () => window.clearInterval(timer);
+  }, [paused, advance]);
+
   return (
     <section
       id="top"
@@ -22,7 +45,6 @@ export function HeroSection({ onSelectRegister }: HeroSectionProps) {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           {/* Editorial Copy Column */}
           <div className="lg:col-span-6 flex flex-col items-start">
-            {/* Institutional Partnership Lockup with Official Syrian Ministry of Culture Logo */}
             <div className="flex flex-wrap items-center gap-4 pb-6 mb-8 border-b border-[#FCF8F2]/14 w-full max-w-lg">
               <img
                 src="/images/moc-logo-footer.svg"
@@ -100,29 +122,106 @@ export function HeroSection({ onSelectRegister }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Enlarged Architectural Umayyad Mosque Showcase Plate */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative">
-              <div className="absolute -inset-3 rounded-[2rem] border border-[#D7B478]/20 pointer-events-none" />
-              <figure className="relative rounded-[1.75rem] overflow-hidden shadow-2xl shadow-black/50 border border-[#FCF8F2]/14 bg-[#1F040A]">
-                <img
-                  src="/images/umayyad-mosque.jpg"
-                  alt="قبة الجامع الأموي في دمشق"
-                  className="w-full h-[480px] sm:h-[580px] lg:h-[650px] object-cover object-center"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1F040A]/90 via-[#1F040A]/35 to-transparent" />
-                <figcaption className="absolute bottom-6 inset-x-6 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="font-editorial text-xl sm:text-2xl text-[#FCF8F2]">
-                      الجامع الأموي، دمشق
-                    </p>
-                    <p className="text-xs sm:text-sm text-[#E8DCC8]/80 mt-0.5">
-                      أصالة معمارية تمتد عبر التاريخ
-                    </p>
-                  </div>
-                  <BrandMark variant="cream" className="w-6 h-6 opacity-85 shrink-0" />
-                </figcaption>
-              </figure>
+          {/* Stacked Auto-Cycling Photo Card Deck (Zero text on cards) */}
+          <div className="lg:col-span-6 flex flex-col items-center">
+            <div
+              className="relative w-full max-w-[460px] sm:max-w-[500px] h-[490px] sm:h-[580px] lg:h-[630px] select-none"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
+              {HERO_GALLERY.map((photo, index) => {
+                const count = HERO_GALLERY.length;
+                const pos = (index - activeIndex + count) % count;
+
+                let style: React.CSSProperties;
+                let interactive = false;
+
+                if (pos === 0) {
+                  interactive = true;
+                  style = {
+                    transform: 'translate3d(0px, 0px, 0px) rotate(0deg) scale(1)',
+                    opacity: 1,
+                    zIndex: 40,
+                    filter: 'brightness(1)',
+                  };
+                } else if (pos === 1) {
+                  style = {
+                    transform: 'translate3d(-26px, 14px, 0px) rotate(-4deg) scale(0.95)',
+                    opacity: 0.92,
+                    zIndex: 30,
+                    filter: 'brightness(0.84)',
+                  };
+                } else if (pos === 2) {
+                  style = {
+                    transform: 'translate3d(24px, 24px, 0px) rotate(3.5deg) scale(0.9)',
+                    opacity: 0.78,
+                    zIndex: 20,
+                    filter: 'brightness(0.68)',
+                  };
+                } else if (pos === count - 1) {
+                  style = {
+                    transform: 'translate3d(36px, -18px, 0px) rotate(6deg) scale(0.92)',
+                    opacity: 0,
+                    zIndex: 10,
+                    filter: 'brightness(0.75)',
+                  };
+                } else {
+                  style = {
+                    transform: 'translate3d(0px, 32px, 0px) rotate(0deg) scale(0.84)',
+                    opacity: 0,
+                    zIndex: 5,
+                    filter: 'brightness(0.6)',
+                  };
+                }
+
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={interactive ? advance : undefined}
+                    tabIndex={interactive ? 0 : -1}
+                    aria-label={photo.alt}
+                    style={{
+                      ...style,
+                      transition:
+                        'transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease, filter 600ms ease',
+                    }}
+                    className={`absolute inset-0 w-full h-full rounded-[1.85rem] overflow-hidden border border-[#FCF8F2]/16 shadow-2xl shadow-black/55 bg-[#1F040A] p-0 ${
+                      interactive ? 'cursor-pointer' : 'pointer-events-none'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading={pos <= 2 ? 'eager' : 'lazy'}
+                      draggable={false}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Minimal geometric progress indicators (no text) */}
+            <div className="flex items-center gap-2 mt-7" role="tablist" aria-label="معرض الصور">
+              {HERO_GALLERY.map((photo, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={photo.alt}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'w-8 bg-[#FCF8F2]'
+                        : 'w-2 bg-[#FCF8F2]/30 hover:bg-[#FCF8F2]/55'
+                    }`}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
