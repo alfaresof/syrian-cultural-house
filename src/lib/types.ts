@@ -16,6 +16,22 @@ export type ParticipationStyle =
 
 export type InitiativeStage = 'idea' | 'in_development' | 'active_scaling';
 
+export type ProjectCategory = 'active' | 'growth';
+
+export interface ProjectRecord {
+  id: number;
+  slug: string;
+  category: ProjectCategory;
+  title: string;
+  subtitle: string | null;
+  description: string;
+  impact: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface Registration {
   id: number;
   reference_code: string;
@@ -24,6 +40,7 @@ export interface Registration {
   email: string;
   phone: string;
   city_country: string;
+  interested_project: string | null;
   interests: string[];
   participation_style: ParticipationStyle | null;
   initiative_name: string | null;
@@ -45,6 +62,7 @@ export interface RegistrationInsert {
   email: string;
   phone: string;
   city_country: string;
+  interested_project?: string | null;
   interests?: string[];
   participation_style?: ParticipationStyle | null;
   initiative_name?: string | null;
@@ -84,13 +102,13 @@ export const REGISTRATION_STATUS_META: Record<
 export const PARTICIPATION_STYLE_LABELS: Record<ParticipationStyle, string> = {
   events: 'حضور الفعاليات والندوات',
   volunteering: 'التطوع والمشاركة المجتمعية',
-  training: 'برامج التدريب والتأهيل',
-  partnership: 'الدعم والشراكات الثقافية',
-  general: 'متابعة أخبار ومبادرات البيت',
+  training: 'التدريب والتأهيل الثقافي',
+  partnership: 'الدعم والشراكات المؤسسية',
+  general: 'متابعة مبادرات البيت الثقافي',
 };
 
 export const INITIATIVE_STAGE_LABELS: Record<InitiativeStage, string> = {
   idea: 'فكرة أولية',
   in_development: 'قيد التطوير والتجربة',
-  active_scaling: 'مبادرة قائمة وتحتاج توسعاً',
+  active_scaling: 'مبادرة قائمة تبحث عن توسّع',
 };

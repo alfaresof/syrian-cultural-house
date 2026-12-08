@@ -5,9 +5,9 @@ import { BrandLogo } from './BrandMark';
 const NAV_LINKS = [
   { label: 'إشراقة', href: '#ishraqa' },
   { label: 'من نحن', href: '#about' },
+  { label: 'قيمنا', href: '#values' },
   { label: 'إنجازاتنا', href: '#milestones' },
-  { label: 'إطارات العمل', href: '#frameworks' },
-  { label: 'مشاريعنا', href: '#projects' },
+  { label: 'المشاريع', href: '#projects' },
   { label: 'الشراكات', href: '#partnerships' },
   { label: 'تواصل معنا', href: '#contact' },
 ];
@@ -21,7 +21,7 @@ export function Navbar({ onSelectRegister }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 32);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -36,16 +36,16 @@ export function Navbar({ onSelectRegister }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#2C0610]/95 backdrop-blur-md border-b border-[#FCF8F2]/10 py-3 shadow-lg shadow-black/15'
+          ? 'bg-[#26050E]/96 backdrop-blur-md border-b border-[#FCF8F2]/10 py-3 shadow-lg shadow-black/15'
           : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-        <a href="#top" className="focus:outline-none">
+        <a href="#top" className="focus-visible:outline-none">
           <BrandLogo variant="light" size="sm" />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="التنقل الرئيسي">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="التنقل الرئيس">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
@@ -57,11 +57,11 @@ export function Navbar({ onSelectRegister }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center">
           <button
             type="button"
             onClick={handleRegisterClick}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FCF8F2] text-[#380915] hover:bg-[#F3E7D3] px-5 py-2.5 text-sm font-semibold transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#FCF8F2] text-[#320713] hover:bg-[#F1E6D2] px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
           >
             <span>سجّل معنا</span>
             <ArrowUpLeft className="w-4 h-4" />
@@ -79,14 +79,14 @@ export function Navbar({ onSelectRegister }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-[#2C0610] border-t border-[#FCF8F2]/10 px-6 py-5 shadow-2xl">
-          <nav className="flex flex-col gap-3" aria-label="قائمة الجوال">
+        <div className="lg:hidden bg-[#26050E] border-t border-[#FCF8F2]/10 px-6 py-5 shadow-2xl">
+          <nav className="flex flex-col gap-2" aria-label="قائمة الجوال">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 text-base font-medium text-[#FCF8F2]/90 hover:text-[#D7B478] border-b border-[#FCF8F2]/8 transition-colors"
+                className="py-2.5 text-base font-medium text-[#FCF8F2]/90 hover:text-[#D7B478] border-b border-[#FCF8F2]/8 transition-colors"
               >
                 {item.label}
               </a>
@@ -94,9 +94,9 @@ export function Navbar({ onSelectRegister }: NavbarProps) {
             <button
               type="button"
               onClick={handleRegisterClick}
-              className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8F2] text-[#380915] py-3 text-sm font-semibold cursor-pointer"
+              className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8F2] text-[#320713] py-3 text-sm font-semibold cursor-pointer"
             >
-              <span>سجّل في البيت الثقافي</span>
+              <span>سجّل معنا</span>
               <ArrowUpLeft className="w-4 h-4" />
             </button>
           </nav>

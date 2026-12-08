@@ -1,4 +1,4 @@
-import { ArrowUpLeft, Sparkles, Compass } from 'lucide-react';
+import { ArrowUpLeft } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { SITE_INFO } from '../data/profileData';
 
@@ -10,132 +10,119 @@ export function HeroSection({ onSelectRegister }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative min-h-[92vh] bg-[#380915] text-[#FCF8F2] overflow-hidden flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24"
+      className="relative min-h-[94dvh] bg-[#320713] text-[#FCF8F2] overflow-hidden flex items-center pt-28 pb-16 lg:pt-32 lg:pb-24"
     >
-      {/* Subtle geometric rosette pattern & warm atmospheric gradients */}
       <div className="absolute inset-0 pattern-rosette-dark pointer-events-none" />
       <div
-        className="absolute -top-32 right-0 w-[620px] h-[620px] rounded-full opacity-25 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #872640 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #1C6B63 0%, transparent 70%)' }}
+        className="absolute -top-40 right-0 w-[640px] h-[640px] rounded-full opacity-20 blur-3xl pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #7E223A 0%, transparent 70%)' }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           {/* Editorial Copy Column */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#FCF8F2]/20 bg-[#FCF8F2]/6 px-4 py-1.5 text-xs sm:text-sm text-[#E8DCC8] mb-7">
-              <span className="w-2 h-2 rounded-full bg-[#5E8B82]" />
-              <span>مؤسسة ثقافية مستقلة · شراكة رسمية مع وزارة الثقافة</span>
+          <div className="lg:col-span-6 flex flex-col items-start">
+            {/* Institutional Partnership Lockup with Official Syrian Ministry of Culture Logo */}
+            <div className="flex flex-wrap items-center gap-4 pb-6 mb-8 border-b border-[#FCF8F2]/14 w-full max-w-lg">
+              <img
+                src="/images/moc-logo-footer.svg"
+                alt="شعار وزارة الثقافة السورية"
+                className="h-10 sm:h-11 w-auto object-contain opacity-95"
+              />
+              <span className="h-7 w-px bg-[#FCF8F2]/20 hidden sm:inline-block" />
+              <span className="text-xs sm:text-sm text-[#E8DCC8]/90 font-medium leading-6">
+                بشراكة رسمية مع وزارة الثقافة السورية
+              </span>
             </div>
 
-            <div className="flex items-center gap-4 mb-5">
-              <BrandMark variant="cream" className="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
+            <div className="flex items-center gap-4 mb-4">
+              <BrandMark variant="cream" className="w-13 h-13 sm:w-15 sm:h-15 shrink-0" />
               <div>
-                <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] text-[#FCF8F2]">
+                <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] text-[#FCF8F2]">
                   {SITE_INFO.nameAr}
                 </h1>
                 <p
                   dir="ltr"
-                  className="text-xs sm:text-sm tracking-[0.22em] uppercase text-[#D7B478] mt-1 font-sans text-right"
+                  className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#D7B478] mt-1 font-sans text-right"
                 >
                   {SITE_INFO.nameEn}
                 </p>
               </div>
             </div>
 
-            <p className="font-editorial text-2xl sm:text-3xl text-[#F2E5CF] leading-relaxed mt-2 mb-6">
+            <p className="font-editorial text-2xl sm:text-3xl text-[#F2E5CF] leading-snug mt-3 mb-5">
               {SITE_INFO.tagline}
             </p>
 
-            <p className="text-base sm:text-lg text-[#FCF8F2]/80 leading-8 max-w-2xl mb-9 font-light">
-              ننطلق من إيمانٍ راسخ بدور الثقافة في تشكيل الوعي وتعزيز الهوية وبناء جسور التواصل
-              الحضاري؛ نحتضن المبادرات الإبداعية السورية ونحولها إلى مشاريع مستدامة تعزّز حضور
-              الثقافة السورية محلياً ودولياً.
+            <p className="text-base sm:text-lg text-[#FCF8F2]/80 leading-8 max-w-xl mb-9 font-light">
+              مؤسسة ثقافية مستقلة تحتضن المبادرات الإبداعية السورية وتطوّرها إلى مشاريع مستدامة
+              تعزّز الهوية وتدعم الاقتصاد الإبداعي داخل سوريا وخارجها.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => onSelectRegister('initiative_owner')}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FCF8F2] text-[#380915] hover:bg-[#F3E7D3] px-7 py-3.5 text-sm sm:text-base font-semibold transition-all shadow-lg shadow-black/25 cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF8F2] text-[#320713] hover:bg-[#F1E6D2] px-7 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#6D1B30]" />
-                <span>قدّم مبادرتك الثقافية</span>
+                <span>قدّم مبادرتك</span>
                 <ArrowUpLeft className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onSelectRegister('interested')}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 rounded-full border border-[#FCF8F2]/30 bg-[#FCF8F2]/8 hover:bg-[#FCF8F2]/16 text-[#FCF8F2] px-7 py-3.5 text-sm sm:text-base font-medium transition-all cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-full border border-[#FCF8F2]/30 hover:bg-[#FCF8F2]/10 text-[#FCF8F2] px-7 py-3.5 text-sm sm:text-base font-medium transition-colors cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-[#7DA8A0]" />
-                <span>سجّل كمهتم بالمبادرات</span>
+                <span>سجّل اهتمامك</span>
               </button>
             </div>
 
-            {/* Key institutional proof strip */}
-            <div className="mt-11 pt-7 border-t border-[#FCF8F2]/12 grid grid-cols-3 gap-6 w-full max-w-xl">
+            <div className="mt-12 pt-7 border-t border-[#FCF8F2]/12 grid grid-cols-3 gap-6 w-full max-w-lg">
               <div>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-[#FCF8F2]">
-                  +20
+                <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#FCF8F2]">
+                  +٢٠
                 </div>
-                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">
-                  مبادرة لاحتضانها
-                </div>
+                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">مبادرة للاحتضان</div>
               </div>
               <div>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-[#FCF8F2]">
-                  +10,000
+                <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#FCF8F2]">
+                  +١٠٬٠٠٠
                 </div>
-                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">
-                  زائر ومشارك
-                </div>
+                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">زائر ومشارك</div>
               </div>
               <div>
-                <div className="font-editorial text-2xl sm:text-3xl font-bold text-[#FCF8F2]">
-                  +200K
+                <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#FCF8F2]">
+                  +٢٠٠ ألف
                 </div>
-                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">
-                  وصول رقمي
-                </div>
+                <div className="text-xs sm:text-sm text-[#E8DCC8]/75 mt-1">وصول رقمي</div>
               </div>
             </div>
           </div>
 
-          {/* Architectural Umayyad Mosque Showcase Column */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Outer architectural brass hairline frame */}
-              <div className="absolute -inset-3 rounded-[2rem] border border-[#D7B478]/25 pointer-events-none" />
-              <div className="absolute -bottom-5 -right-5 w-28 h-28 rounded-3xl bg-[#1C6B63]/25 blur-2xl pointer-events-none" />
-
-              <div className="relative rounded-[1.75rem] overflow-hidden shadow-2xl shadow-black/50 border border-[#FCF8F2]/15 bg-[#23050C]">
+          {/* Enlarged Architectural Umayyad Mosque Showcase Plate */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] border border-[#D7B478]/20 pointer-events-none" />
+              <figure className="relative rounded-[1.75rem] overflow-hidden shadow-2xl shadow-black/50 border border-[#FCF8F2]/14 bg-[#1F040A]">
                 <img
                   src="/images/umayyad-mosque.jpg"
-                  alt="الجامع الأموي في دمشق — رمز الأصالة والعمارة السورية"
-                  className="w-full h-[430px] sm:h-[520px] lg:h-[560px] object-cover object-center"
+                  alt="قبة الجامع الأموي في دمشق"
+                  className="w-full h-[480px] sm:h-[580px] lg:h-[650px] object-cover object-center"
                 />
-                {/* Subtle bottom gradient solely for architectural caption readability */}
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#23050C]/90 via-[#23050C]/40 to-transparent" />
-                <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1F040A]/90 via-[#1F040A]/35 to-transparent" />
+                <figcaption className="absolute bottom-6 inset-x-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-xs tracking-wider text-[#D7B478] font-medium">
-                      أصالة تمتد عبر التاريخ
+                    <p className="font-editorial text-xl sm:text-2xl text-[#FCF8F2]">
+                      الجامع الأموي، دمشق
                     </p>
-                    <p className="font-editorial text-lg text-[#FCF8F2] mt-0.5">
-                      الجامع الأموي · دمشق
+                    <p className="text-xs sm:text-sm text-[#E8DCC8]/80 mt-0.5">
+                      أصالة معمارية تمتد عبر التاريخ
                     </p>
                   </div>
-                  <div className="w-9 h-9 rounded-full bg-[#FCF8F2]/12 backdrop-blur-md border border-[#FCF8F2]/20 flex items-center justify-center">
-                    <BrandMark variant="cream" className="w-5 h-5" />
-                  </div>
-                </div>
-              </div>
+                  <BrandMark variant="cream" className="w-6 h-6 opacity-85 shrink-0" />
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>

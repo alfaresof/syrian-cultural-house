@@ -4,22 +4,19 @@
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-display: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
 
-  --color-maroon-950: #23050C;
-  --color-maroon-900: #380915;
+  --color-maroon-950: #1F040A;
+  --color-maroon-900: #320713;
   --color-maroon-800: #4A0D1C;
   --color-maroon-700: #6D1B30;
   --color-maroon-600: #872640;
 
   --color-teal-800: #15534D;
   --color-teal-700: #1C6B63;
-  --color-teal-600: #337D75;
   --color-teal-500: #5E8B82;
-  --color-teal-200: #C8DDD8;
-  --color-teal-50: #F1F7F6;
 
   --color-cream-50: #FCF8F2;
-  --color-cream-100: #F5EEE2;
-  --color-cream-200: #E8DCC8;
+  --color-cream-100: #F5EFE4;
+  --color-cream-200: #E5DAC8;
 
   --color-brass-500: #C49B57;
   --color-brass-400: #D7B478;
@@ -30,28 +27,33 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: #FCF8F2;
-    color: #231015;
+    color: #211014;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
 
   h1, h2, .font-editorial {
     font-family: var(--font-display);
   }
+
+  /* Custom browser surfaces tuned to brand palette */
+  ::selection {
+    background-color: #6D1B30;
+    color: #FCF8F2;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1C6B63;
+    outline-offset: 2px;
+  }
 }
 
-/* Signature Syrian Cultural House Rosette Pattern (Light & Dark variants) */
+/* Whisper-quiet geometric rosette pattern (deliberately light and unintrusive) */
 .pattern-rosette-light {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 120 120'%3E%3Cg fill='%235E8B82' fill-opacity='0.11'%3E%3Cpath d='M22 24 C22 22 24 20 26 20 L48 20 L55 52 C55.5 54 54 55.5 52 55 L20 48 L20 26 Z'/%3E%3Cpath d='M98 24 C98 22 96 20 94 20 L72 20 L65 52 C64.5 54 66 55.5 68 55 L100 48 L100 26 Z'/%3E%3Cpath d='M22 96 C22 98 24 100 26 100 L48 100 L55 68 C55.5 66 54 64.5 52 65 L20 72 L20 94 Z'/%3E%3Cpath d='M98 96 C98 98 96 100 94 100 L72 100 L65 68 C64.5 66 66 64.5 68 65 L100 72 L100 94 Z'/%3E%3Cpath d='M60 6 L69 16 L62 49 C61.5 51 58.5 51 58 49 L51 16 Z'/%3E%3Cpath d='M60 114 L69 104 L62 71 C61.5 69 58.5 69 58 71 L51 104 Z'/%3E%3Cpath d='M6 60 L16 51 L49 58 C51 58.5 51 61.5 49 62 L16 69 Z'/%3E%3Cpath d='M114 60 L104 51 L71 58 C69 58.5 69 61.5 71 62 L104 69 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 120 120'%3E%3Cg fill='%235E8B82' fill-opacity='0.032'%3E%3Cpath d='M22 24 C22 22 24 20 26 20 L48 20 L55 52 C55.5 54 54 55.5 52 55 L20 48 L20 26 Z'/%3E%3Cpath d='M98 24 C98 22 96 20 94 20 L72 20 L65 52 C64.5 54 66 55.5 68 55 L100 48 L100 26 Z'/%3E%3Cpath d='M22 96 C22 98 24 100 26 100 L48 100 L55 68 C55.5 66 54 64.5 52 65 L20 72 L20 94 Z'/%3E%3Cpath d='M98 96 C98 98 96 100 94 100 L72 100 L65 68 C64.5 66 66 64.5 68 65 L100 72 L100 94 Z'/%3E%3Cpath d='M60 6 L69 16 L62 49 C61.5 51 58.5 51 58 49 L51 16 Z'/%3E%3Cpath d='M60 114 L69 104 L62 71 C61.5 69 58.5 69 58 71 L51 104 Z'/%3E%3Cpath d='M6 60 L16 51 L49 58 C51 58.5 51 61.5 49 62 L16 69 Z'/%3E%3Cpath d='M114 60 L104 51 L71 58 C69 58.5 69 61.5 71 62 L104 69 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 144px 144px;
 }
 
 .pattern-rosette-dark {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 120 120'%3E%3Cg fill='%23FCF8F2' fill-opacity='0.045'%3E%3Cpath d='M22 24 C22 22 24 20 26 20 L48 20 L55 52 C55.5 54 54 55.5 52 55 L20 48 L20 26 Z'/%3E%3Cpath d='M98 24 C98 22 96 20 94 20 L72 20 L65 52 C64.5 54 66 55.5 68 55 L100 48 L100 26 Z'/%3E%3Cpath d='M22 96 C22 98 24 100 26 100 L48 100 L55 68 C55.5 66 54 64.5 52 65 L20 72 L20 94 Z'/%3E%3Cpath d='M98 96 C98 98 96 100 94 100 L72 100 L65 68 C64.5 66 66 64.5 68 65 L100 72 L100 94 Z'/%3E%3Cpath d='M60 6 L69 16 L62 49 C61.5 51 58.5 51 58 49 L51 16 Z'/%3E%3Cpath d='M60 114 L69 104 L62 71 C61.5 69 58.5 69 58 71 L51 104 Z'/%3E%3Cpath d='M6 60 L16 51 L49 58 C51 58.5 51 61.5 49 62 L16 69 Z'/%3E%3Cpath d='M114 60 L104 51 L71 58 C69 58.5 69 61.5 71 62 L104 69 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 112px 112px;
-}
-
-.section-diamond {
-  display: inline-block;
-  width: 10px;
-  height: 18px;
-  clip-path: polygon(50% 0%, 100% 35%, 50% 100%, 0% 35%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 120 120'%3E%3Cg fill='%23FCF8F2' fill-opacity='0.018'%3E%3Cpath d='M22 24 C22 22 24 20 26 20 L48 20 L55 52 C55.5 54 54 55.5 52 55 L20 48 L20 26 Z'/%3E%3Cpath d='M98 24 C98 22 96 20 94 20 L72 20 L65 52 C64.5 54 66 55.5 68 55 L100 48 L100 26 Z'/%3E%3Cpath d='M22 96 C22 98 24 100 26 100 L48 100 L55 68 C55.5 66 54 64.5 52 65 L20 72 L20 94 Z'/%3E%3Cpath d='M98 96 C98 98 96 100 94 100 L72 100 L65 68 C64.5 66 66 64.5 68 65 L100 72 L100 94 Z'/%3E%3Cpath d='M60 6 L69 16 L62 49 C61.5 51 58.5 51 58 49 L51 16 Z'/%3E%3Cpath d='M60 114 L69 104 L62 71 C61.5 69 58.5 69 58 71 L51 104 Z'/%3E%3Cpath d='M6 60 L16 51 L49 58 C51 58.5 51 61.5 49 62 L16 69 Z'/%3E%3Cpath d='M114 60 L104 51 L71 58 C69 58.5 69 61.5 71 62 L104 69 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
