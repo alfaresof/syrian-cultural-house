@@ -296,4 +296,5 @@ export const INITIATIVE_TRACK_OPTIONS: string[] = [
 ];
 
 // Hidden admin portal path — intentionally omitted from all public navigation links
-export const HIDDEN_ADMIN_PATH = '/portal-sch-9x4k';
+const rawAdminPath = import.meta.env.VITE_ADMIN_PATH?.trim() || '/portal-sch-9x4k';
+export const HIDDEN_ADMIN_PATH = rawAdminPath.startsWith('/') ? rawAdminPath : `/${rawAdminPath}`;
