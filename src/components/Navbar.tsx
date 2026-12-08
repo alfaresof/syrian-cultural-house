@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { label: 'قيمنا', href: '#values' },
   { label: 'إنجازاتنا', href: '#milestones' },
   { label: 'المشاريع', href: '#projects' },
-  { label: 'الشراكات', href: '#partnerships' },
   { label: 'تواصل معنا', href: '#contact' },
 ];
 

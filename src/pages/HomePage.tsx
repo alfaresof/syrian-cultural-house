@@ -4,7 +4,6 @@ import { HeroSection } from '../components/HeroSection';
 import { IdentitySection } from '../components/IdentitySection';
 import { MilestonesSection } from '../components/MilestonesSection';
 import { ProjectsSection } from '../components/ProjectsSection';
-import { PartnershipsSection } from '../components/PartnershipsSection';
 import { RegistrationSection } from '../components/RegistrationSection';
 import { Footer } from '../components/Footer';
 import type { ParticipationStyle, RegistrationType } from '../lib/types';
@@ -44,16 +43,6 @@ export function HomePage() {
     [scrollToRegister],
   );
 
-  const handleSelectPartnership = useCallback(
-    (partnershipType: string) => {
-      setRegistrationType('interested');
-      setSelectedProject(partnershipType);
-      setParticipationStyle('partnership');
-      scrollToRegister();
-    },
-    [scrollToRegister],
-  );
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FCF8F2] text-[#211014]">
       <Navbar onSelectRegister={handleSelectRegister} />
@@ -64,7 +53,6 @@ export function HomePage() {
         <ProjectsSection
           onRegisterProjectInterest={handleRegisterProjectInterest}
         />
-        <PartnershipsSection onSelectPartnership={handleSelectPartnership} />
         <RegistrationSection
           selectedType={registrationType}
           selectedProject={selectedProject}
